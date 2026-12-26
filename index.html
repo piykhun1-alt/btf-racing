@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BTF RACING | ตลาดกลางอะไหล่มอเตอร์ไซค์มือสอง</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: #fff;
+    }
+    header {
+      background: #181818;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ff6a00;
+    }
+    .logo { font-size: 27px; font-weight: bold; color: #ff6a00; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+    nav a:hover { color: #ff6a00; }
+    .hero {
+      min-height: 420px;
+      padding: 90px 7%;
+      background: linear-gradient(90deg,#101010,#252525);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero h1 { font-size: 48px; margin-bottom: 15px; }
+    .hero h1 span { color: #ff6a00; }
+    .hero p { color: #ccc; font-size: 18px; margin-bottom: 25px; }
+    .btn {
+      display: inline-block;
+      width: fit-content;
+      background: #ff6a00;
+      color: white;
+      padding: 13px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section { padding: 50px 7%; }
+    h2 { margin-bottom: 25px; }
+    h2 span { color: #ff6a00; }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+      gap: 15px;
+    }
+    .category {
+      background: #202020;
+      padding: 25px 15px;
+      text-align: center;
+      border: 1px solid #333;
+      border-radius: 8px;
+    }
+    .category:hover { border-color: #ff6a00; }
+    .info {
+      background: #191919;
+      padding: 30px;
+      border-radius: 8px;
+      color: #ccc;
+      line-height: 1.8;
+    }
+    footer {
+      background: #080808;
+      text-align: center;
+      padding: 25px;
+      color: #888;
+      border-top: 1px solid #333;
+    }
+    @media(max-width:600px) {
+      header { flex-direction: column; gap: 15px; }
+      nav a { margin: 0 7px; font-size: 14px; }
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">BTF RACING</div>
+    <nav>
+      <a href="#">หน้าแรก</a>
+      <a href="#categories">หมวดหมู่</a>
+      <a href="#about">เกี่ยวกับเรา</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>ตลาดกลาง <span>BTF RACING</span></h1>
+      <p>แหล่งซื้อขายอะไหล่และอุปกรณ์แต่งรถมอเตอร์ไซค์มือสอง</p>
+      <a class="btn" href="#categories">เลือกชมหมวดหมู่สินค้า</a>
+    </div>
+
+    <section id="categories">
+      <h2>หมวดหมู่<span>สินค้า</span></h2>
+      <div class="categories">
+        <div class="category">🏍️<br>ท่อไอเสีย</div>
+        <div class="category">⚙️<br>ชุดข้างและระบบส่งกำลัง</div>
+        <div class="category">🛞<br>ล้อและยาง</div>
+        <div class="category">🛠️<br>ระบบเบรก</div>
+        <div class="category">🔩<br>อุปกรณ์ CNC</div>
+        <div class="category">💡<br>อุปกรณ์ตกแต่งทั่วไป</div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>เกี่ยวกับ <span>BTF RACING</span></h2>
+      <div class="info">
+        BTF RACING คือเว็บไซต์ตลาดกลางสำหรับซื้อขายอะไหล่และอุปกรณ์
+        ตกแต่งรถจักรยานยนต์มือสอง เปิดโอกาสให้ผู้ใช้งานสามารถลงประกาศ
+        ซื้อขายสินค้า ค้นหาสินค้าที่ต้องการ และติดต่อผู้ขายได้สะดวก
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 BTF RACING | Used Motorcycle Parts & Accessories Marketplace
+  </footer>
+</body>
+</html>
