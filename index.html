@@ -2,130 +2,224 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BTF RACING | ตลาดกลางอะไหล่มอเตอร์ไซค์มือสอง</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #101010;
-      color: #fff;
-    }
-    header {
-      background: #181818;
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #ff6a00;
-    }
-    .logo { font-size: 27px; font-weight: bold; color: #ff6a00; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-    }
-    nav a:hover { color: #ff6a00; }
-    .hero {
-      min-height: 420px;
-      padding: 90px 7%;
-      background: linear-gradient(90deg,#101010,#252525);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .hero h1 { font-size: 48px; margin-bottom: 15px; }
-    .hero h1 span { color: #ff6a00; }
-    .hero p { color: #ccc; font-size: 18px; margin-bottom: 25px; }
-    .btn {
-      display: inline-block;
-      width: fit-content;
-      background: #ff6a00;
-      color: white;
-      padding: 13px 25px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    section { padding: 50px 7%; }
-    h2 { margin-bottom: 25px; }
-    h2 span { color: #ff6a00; }
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-      gap: 15px;
-    }
-    .category {
-      background: #202020;
-      padding: 25px 15px;
-      text-align: center;
-      border: 1px solid #333;
-      border-radius: 8px;
-    }
-    .category:hover { border-color: #ff6a00; }
-    .info {
-      background: #191919;
-      padding: 30px;
-      border-radius: 8px;
-      color: #ccc;
-      line-height: 1.8;
-    }
-    footer {
-      background: #080808;
-      text-align: center;
-      padding: 25px;
-      color: #888;
-      border-top: 1px solid #333;
-    }
-    @media(max-width:600px) {
-      header { flex-direction: column; gap: 15px; }
-      nav a { margin: 0 7px; font-size: 14px; }
-      .hero h1 { font-size: 36px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTF RACING | ตลาดกลางอะไหล่มอเตอร์ไซค์</title>
+<meta name="description" content="ตลาดกลางซื้อขายอะไหล่และอุปกรณ์แต่งรถจักรยานยนต์ BTF RACING">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--orange:#ff6a00;--bg:#101010;--panel:#1b1b1b;--text:#fff;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#080808;border-bottom:2px solid var(--orange);position:sticky;top:0;z-index:10}
+.nav{max-width:1200px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:26px;font-weight:900;color:var(--orange)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--orange)}
+.hero{padding:85px 22px;min-height:360px;background:radial-gradient(ellipse at 80% 40%,#4b210c,transparent 48%),linear-gradient(120deg,#101010,#222)}
+.hero-inner,.container{max-width:1200px;margin:auto}
+.tag{color:var(--orange);font-weight:bold;letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(38px,6vw,65px);margin:18px 0;line-height:1.1}
+.hero h1 span,h2 span{color:var(--orange)}
+.hero p{color:#ccc;max-width:600px;line-height:1.8}
+.btn{display:inline-block;margin-top:15px;background:var(--orange);color:white;padding:13px 24px;border-radius:5px;text-decoration:none;font-weight:bold}
+.container{padding:45px 22px}
+h2{font-size:26px;margin:0 0 9px}
+.desc{color:var(--muted);font-size:14px;margin:0 0 24px}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+.category{background:var(--panel);color:white;border:1px solid #333;border-radius:8px;padding:20px 12px;cursor:pointer;min-height:75px}
+.category:hover,.category.active{border-color:var(--orange);background:#2b190f}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.product{background:var(--panel);border:1px solid #333;border-radius:9px;overflow:hidden}
+.product-image{height:190px;background:#252525;display:flex;align-items:center;justify-content:center;color:#888;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:15px}
+.product-name{font-weight:bold;line-height:1.5}
+.product-condition,.product-stock{color:var(--muted);font-size:12px;margin-top:8px}
+.product-price{color:var(--orange);font-size:20px;font-weight:bold;margin-top:12px}
+.status{padding:22px;background:var(--panel);border:1px solid #333;border-radius:8px;color:var(--muted);line-height:1.8}
+.error{color:#ff7777}
+.about{background:#181818;border-top:1px solid #333}
+.info{color:#ccc;line-height:1.8}
+footer{text-align:center;padding:28px;color:#888;background:#080808;border-top:1px solid #333;font-size:13px}
+footer strong{color:var(--orange)}
+@media(max-width:600px){
+.nav{flex-direction:column;align-items:flex-start}
+nav{gap:15px}
+.container{padding:35px 16px}
+.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-image{height:140px}
+.product-info{padding:11px}
+.product-name{font-size:13px}
+.product-price{font-size:17px}
+}
+</style>
 </head>
 <body>
-  <header>
+<header>
+  <div class="nav">
     <div class="logo">BTF RACING</div>
     <nav>
-      <a href="#">หน้าแรก</a>
+      <a href="#home">หน้าแรก</a>
       <a href="#categories">หมวดหมู่</a>
+      <a href="#products">สินค้า</a>
       <a href="#about">เกี่ยวกับเรา</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <div class="hero">
-      <h1>ตลาดกลาง <span>BTF RACING</span></h1>
-      <p>แหล่งซื้อขายอะไหล่และอุปกรณ์แต่งรถมอเตอร์ไซค์มือสอง</p>
-      <a class="btn" href="#categories">เลือกชมหมวดหมู่สินค้า</a>
-    </div>
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="tag">MOTORCYCLE PARTS MARKETPLACE</div>
+    <h1>WELCOME TO<br><span>BTF RACING</span></h1>
+    <p>ตลาดกลางซื้อขายอะไหล่และอุปกรณ์แต่งรถจักรยานยนต์ ค้นหาอะไหล่ที่ต้องการจากร้านค้าและสมาชิกได้ในที่เดียว</p>
+    <a class="btn" href="#products">เลือกชมสินค้า</a>
+  </div>
+</section>
 
-    <section id="categories">
-      <h2>หมวดหมู่<span>สินค้า</span></h2>
-      <div class="categories">
-        <div class="category">🏍️<br>ท่อไอเสีย</div>
-        <div class="category">⚙️<br>ชุดข้างและระบบส่งกำลัง</div>
-        <div class="category">🛞<br>ล้อและยาง</div>
-        <div class="category">🛠️<br>ระบบเบรก</div>
-        <div class="category">🔩<br>อุปกรณ์ CNC</div>
-        <div class="category">💡<br>อุปกรณ์ตกแต่งทั่วไป</div>
+<section class="container" id="categories">
+  <h2>หมวดหมู่<span>สินค้า</span></h2>
+  <p class="desc">เลือกประเภทอะไหล่ที่คุณกำลังมองหา</p>
+  <div id="categoryList" class="category-grid">
+    <div class="status">กำลังโหลดหมวดหมู่...</div>
+  </div>
+</section>
+
+<section class="container" id="products">
+  <h2>สินค้า<span>ล่าสุด</span></h2>
+  <p class="desc">สินค้าจากฐานข้อมูล BTF RACING</p>
+  <div id="productList" class="products-grid">
+    <div class="status">กำลังโหลดสินค้า...</div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <h2>เกี่ยวกับ <span>BTF RACING</span></h2>
+    <p class="info">พื้นที่สำหรับซื้อขายอะไหล่และอุปกรณ์ตกแต่งรถจักรยานยนต์ ทั้งสินค้าจากร้าน BTF RACING และสินค้าจากสมาชิกในตลาดกลาง</p>
+  </div>
+</section>
+</main>
+
+<footer><strong>BTF RACING</strong><br>Motorcycle Parts Marketplace<br>© 2026 BTF RACING</footer>
+
+<script>
+const SUPABASE_URL='https://mtpshoigtwyfqvwmnskq.supabase.co';
+const SUPABASE_KEY='sb_publishable_7LOwC2xn3FY8Qx7Rj-9kEg_XWkjKKaE';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let allProducts=[];
+let selectedCategory=null;
+
+function safe(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+function price(value){
+  return Number(value||0).toLocaleString('th-TH')+' บาท';
+}
+
+async function loadCategories(){
+  const box=document.getElementById('categoryList');
+  const {data,error}=await db.from('categories')
+    .select('id,name,is_active')
+    .eq('is_active',true)
+    .order('id');
+
+  if(error){
+    box.innerHTML='<div class="status error">โหลดหมวดหมู่ไม่สำเร็จ: '+safe(error.message)+'</div>';
+    return;
+  }
+  if(!data?.length){
+    box.innerHTML='<div class="status">ยังไม่มีหมวดหมู่ที่เปิดใช้งาน</div>';
+    return;
+  }
+
+  box.innerHTML='<button class="category active" data-id="all">สินค้าทั้งหมด</button>'+
+    data.map(c=>'<button class="category" data-id="'+safe(c.id)+'">'+safe(c.name)+'</button>').join('');
+
+  box.querySelectorAll('button').forEach(button=>{
+    button.addEventListener('click',()=>{
+      box.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      button.classList.add('active');
+      selectedCategory=button.dataset.id==='all'?null:button.dataset.id;
+      renderProducts();
+    });
+  });
+}
+
+async function loadProducts(){
+  const box=document.getElementById('productList');
+  const {data,error}=await db.from('products')
+    .select('id,name,description,price,condition,stock,status,category_id,created_at')
+    .eq('status','active')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    box.innerHTML='<div class="status error">โหลดสินค้าไม่สำเร็จ: '+safe(error.message)+'</div>';
+    return;
+  }
+
+  allProducts=data||[];
+  if(!allProducts.length){
+    box.innerHTML='<div class="status">ยังไม่มีสินค้าที่เปิดขายในขณะนี้</div>';
+    return;
+  }
+
+  const ids=allProducts.map(p=>p.id);
+  const {data:images,error:imageError}=await db.from('product_images')
+    .select('product_id,image_url,sort_order')
+    .in('product_id',ids)
+    .order('sort_order');
+
+  if(!imageError&&images){
+    allProducts=allProducts.map(p=>({
+      ...p,
+      image_url:images.find(i=>i.product_id===p.id)?.image_url||null
+    }));
+  }
+  renderProducts();
+}
+
+function renderProducts(){
+  const box=document.getElementById('productList');
+  const items=selectedCategory
+    ?allProducts.filter(p=>String(p.category_id)===String(selectedCategory))
+    :allProducts;
+
+  if(!items.length){
+    box.innerHTML='<div class="status">ไม่พบสินค้าในหมวดหมู่นี้</div>';
+    return;
+  }
+
+  box.innerHTML=items.map(p=>`
+    <article class="product">
+      <div class="product-image">
+        ${p.image_url?'<img src="'+safe(p.image_url)+'" alt="'+safe(p.name)+'" loading="lazy">':'<span>ยังไม่มีรูปสินค้า</span>'}
       </div>
-    </section>
-
-    <section id="about">
-      <h2>เกี่ยวกับ <span>BTF RACING</span></h2>
-      <div class="info">
-        BTF RACING คือเว็บไซต์ตลาดกลางสำหรับซื้อขายอะไหล่และอุปกรณ์
-        ตกแต่งรถจักรยานยนต์มือสอง เปิดโอกาสให้ผู้ใช้งานสามารถลงประกาศ
-        ซื้อขายสินค้า ค้นหาสินค้าที่ต้องการ และติดต่อผู้ขายได้สะดวก
+      <div class="product-info">
+        <div class="product-name">${safe(p.name)}</div>
+        <div class="product-condition">สภาพ: ${safe(p.condition||'ไม่ระบุ')}</div>
+        <div class="product-price">${price(p.price)}</div>
+        <div class="product-stock">คงเหลือ: ${safe(p.stock)} ชิ้น</div>
       </div>
-    </section>
-  </main>
+    </article>
+  `).join('');
+}
 
-  <footer>
-    © 2026 BTF RACING | Used Motorcycle Parts & Accessories Marketplace
-  </footer>
+async function start(){
+  try{
+    await Promise.all([loadCategories(),loadProducts()]);
+  }catch(error){
+    console.error(error);
+    document.getElementById('productList').innerHTML=
+      '<div class="status error">เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาตรวจสอบอีกครั้ง</div>';
+  }
+}
+start();
+</script>
 </body>
 </html>
